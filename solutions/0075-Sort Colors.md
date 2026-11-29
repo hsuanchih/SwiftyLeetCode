@@ -42,19 +42,23 @@ __O(nums) Time, O(1) Space - 2 Pointers, 1 Pass:__
 ```Swift
 class Solution {
     func sortColors(_ nums: inout [Int]) {
-        var zero = 0, two = nums.count-1, index = 0
-        while index < nums.count {
-            if index > zero && nums[index] == 0 {
-                nums.swapAt(index, zero)
-                zero+=1
-                continue
+        var left: Int = 0
+        var right: Int = nums.count - 1
+        var i: Int = 0
+        while i <= right {
+            switch nums[i] {
+            case 0:
+                nums.swapAt(i, left)
+                left += 1
+                i += 1
+            case 1:
+                i += 1
+            case 2:
+                nums.swapAt(i, right)
+                right -= 1
+            default:
+                fatalError()
             }
-            if index < two && nums[index] == 2 {
-                nums.swapAt(index, two)
-                two-=1
-                continue
-            }
-            index+=1
         }
     }
 }
