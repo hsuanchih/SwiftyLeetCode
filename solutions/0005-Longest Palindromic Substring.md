@@ -66,8 +66,8 @@ class Solution {
         let s: [Character] = Array(s)
 
         // Dynamic programming:
-        // memo[start][end] memoizes whether s[start][end] is a palindrome
-        var memo: [[Bool]] = Array(repeating: Array(repeating: false, count: s.count), count: s.count)
+        // dp[start][end] memoizes whether s[start][end] is a palindrome
+        var dp: [[Bool]] = Array(repeating: Array(repeating: false, count: s.count), count: s.count)
         var result: ClosedRange<Int> = 0 ... 0
 
         for end in 0 ..< s.count {
@@ -77,13 +77,13 @@ class Solution {
                 // If the indices are one unit apart, then the substring is a palindrome if the 2 characters are the same
                 // If the indices are more than one unit apart, then the substring is a palindrome only if the substring between the indices is a palindrome
                 if start == end || start + 1 == end {
-                    memo[start][end] = true
+                    dp[start][end] = true
                 } else {
-                    memo[start][end] = memo[start + 1][end - 1]
+                    dp[start][end] = dp[start + 1][end - 1]
                 }
 
                 // Update result if the current palindrome is longer than previously recorded
-                if memo[start][end], end - start + 1 > result.count {
+                if dp[start][end], end - start + 1 > result.count {
                     result = start ... end
                 }
             }
