@@ -46,40 +46,28 @@ class Solution {
     }
 }
 ```
-__O(log\[base 2\](nums)) Time - Binary Search:__
+__O(log(nums)) Time - Binary Search:__
 ```Swift
-extension Array {
-    func binarySearch(_ start: Int, _ end: Int, _ transform: (Int, inout Int, inout Int)->Void) -> (start: Int, end: Int) {
-        guard start >= 0 && end >= 0 else { return (-1, -1) }
-        var start = start, end = end
-        while start+1 < end {
-            transform(start+(end-start)/2, &start, &end)
-        }
-        return (start, end)
-    }
-}
-
 class Solution {
     func findMin(_ nums: [Int]) -> Int {
-        if nums.isEmpty {
-            return Int.min
-        }
-        if nums.first! <= nums.last! {
-            return nums.first!
-        }
-        switch (nums.binarySearch(0, nums.count-1) { (mid, start, end) in
-            switch nums[mid] {
-                case nums.first!+1...Int.max:
-                start = mid
-                default:
-                end = mid
+        var start: Int = 0, end: Int = nums.count - 1
+        while start + 1 < end {
+            let mid: Int = start + (end - start) / 2
+            if nums[end] > nums[start] {
+                if nums[mid] > nums[start] {
+                    end = mid
+                } else {
+                    start = mid
+                }
+            } else {
+                if nums[mid] > nums[start] {
+                    start = mid
+                } else {
+                    end = mid
+                }
             }
-        }) {
-            case (-1, -1):
-            return -1
-            case let (start, end):
-            return nums[start] < nums[end] ? nums[start] : nums[end]
         }
+        return min(nums[start], nums[end])
     }
 }
 ```
